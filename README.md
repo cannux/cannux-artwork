@@ -27,11 +27,11 @@ Planned for Phase 6. The artwork is licensed under CC BY-SA 4.0. The Cannux name
 
 ## Contributing
 
-Contributions are welcome. Please read the [contributing guide](https://github.com/cannux/cannux/blob/main/CONTRIBUTING.md) and the [security policy](https://github.com/cannux/cannux/security/policy) in the main repository. All commits must be signed.
+Contributions are welcome. Please read the [contributing guide](https://github.com/cannux/.github/blob/main/CONTRIBUTING.md) and the [security policy](https://github.com/cannux/.github/blob/main/SECURITY.md) and follow the [code of conduct](https://github.com/cannux/.github/blob/main/CODE_OF_CONDUCT.md). All commits must be signed.
 
 ## Licence
 
-[Creative Commons Attribution-ShareAlike 4.0 International](LICENSE) (CC BY-SA 4.0)
+[Creative Commons Attribution-ShareAlike 4.0 International](LICENCE) (CC BY-SA 4.0)
 
 ---
 
@@ -56,11 +56,11 @@ Prévu à la phase 6. Les illustrations sont sous licence CC BY-SA 4.0. Le nom C
 
 #### Contribuer
 
-Les contributions sont les bienvenues. Veuillez lire le [guide de contribution](https://github.com/cannux/cannux/blob/main/CONTRIBUTING.md) et la [politique de sécurité](https://github.com/cannux/cannux/security/policy) du dépôt principal. Toutes les validations (commits) doivent être signées.
+Les contributions sont les bienvenues. Veuillez lire le [guide de contribution](https://github.com/cannux/.github/blob/main/CONTRIBUTING.md) et la [politique de sécurité](https://github.com/cannux/.github/blob/main/SECURITY.md) et respecter le [code de conduite](https://github.com/cannux/.github/blob/main/CODE_OF_CONDUCT.md). Toutes les validations (commits) doivent être signées.
 
 #### Licence
 
-[Creative Commons Attribution - Partage dans les mêmes conditions 4.0 International](LICENSE) (CC BY-SA 4.0)
+[Creative Commons Attribution - Partage dans les mêmes conditions 4.0 International](LICENCE) (CC BY-SA 4.0)
 
 </details>
 
