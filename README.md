@@ -13,7 +13,7 @@
   <a href="https://cannux.ca/fr/">Français</a>
 </p>
 
-> **Status: early.** The source artwork for Tuque, the website icons and the GitHub images is here. Boot themes, wallpapers and the Debian package are still to come.
+> **Status: early.** The source artwork for Tuque, the website icons and the GitHub images is here. The Debian package exists and registers placeholder boot themes and wallpapers with `update-alternatives`; the final themes and wallpapers still need designing.
 
 ## What it is
 
@@ -34,12 +34,28 @@ This repository is the source of truth for Cannux artwork. Other repositories, s
 | `branding/github/cannux-avatar.png` | GitHub organization avatar (1000×1000) |
 | `branding/github/cannux-social-preview.png` | Repository social preview card (1280×640) |
 | `branding/github/*.svg` | Editable sources for the GitHub images. Tuque is embedded, and the text uses the Inter font. Export with `rsvg-convert` or Inkscape. |
+| `debian/` | Debian packaging for the `cannux-artwork` package |
+| `plymouth/cannux/` | Plymouth boot theme source (script plugin) |
+| `tools/generate-artwork.py` | Builds the packaged artwork (wallpapers, GRUB backgrounds, emblems, Plymouth images) from the Tuque sources at package build time |
 
 To change the artwork, change it here first, then update the copies where it is used.
 
+## Building the package
+
+The `cannux-artwork` package registers its artwork with `update-alternatives`, the same way Debian's `desktop-base` does: the theme, wallpapers, login and GRUB backgrounds and the Plymouth theme become the `desktop-theme`, `desktop-background`, `desktop-login-background`, `desktop-grub` and `default.plymouth` alternatives, so nothing in the base system is overwritten.
+
+Build with:
+
+```
+sudo apt install debhelper librsvg2-bin
+dpkg-buildpackage -us -uc -b
+```
+
+The themes and wallpapers installed by the package are placeholders derived from the Tuque mascot; the final artwork still needs designing.
+
 ## Using it
 
-Planned for Phase 6. The artwork is licensed under CC BY-SA 4.0. The Cannux name and Tuque are also covered by the project's trademark policy in the [main repository](https://github.com/cannux/cannux).
+Install the `cannux-artwork` package (see "Building the package" below). The artwork is licensed under CC BY-SA 4.0. The Cannux name and Tuque are also covered by the project's trademark policy in the [main repository](https://github.com/cannux/cannux).
 
 ## Contributing
 
@@ -58,7 +74,7 @@ Contributions are welcome. Please read the [contributing guide](https://github.c
 
 **cannux-artwork** : Tuque et l'identité visuelle de Cannux : logos, fonds d'écran, thèmes de démarrage GRUB et Plymouth.
 
-> **État : débuts.** Les illustrations sources de Tuque, les icônes du site Web et les images GitHub sont ici. Les thèmes de démarrage, les fonds d'écran et le paquet Debian restent à venir.
+> **État : débuts.** Les illustrations sources de Tuque, les icônes du site Web et les images GitHub sont ici. Le paquet Debian existe et enregistre des thèmes de démarrage et des fonds d'écran provisoires avec `update-alternatives`; les thèmes et fonds d'écran définitifs restent à concevoir.
 
 #### Description
 
@@ -79,12 +95,28 @@ Ce dépôt est la source de référence des illustrations de Cannux. Les autres 
 | `branding/github/cannux-avatar.png` | Avatar de l'organisation GitHub (1000×1000) |
 | `branding/github/cannux-social-preview.png` | Carte d'aperçu pour les réseaux sociaux (1280×640) |
 | `branding/github/*.svg` | Sources modifiables des images GitHub. Tuque y est intégré, et le texte utilise la police Inter. Exportez avec `rsvg-convert` ou Inkscape. |
+| `debian/` | Empaquetage Debian du paquet `cannux-artwork` |
+| `plymouth/cannux/` | Sources du thème de démarrage Plymouth (greffon script) |
+| `tools/generate-artwork.py` | Produit les illustrations du paquet (fonds d'écran, arrière-plans GRUB, emblèmes, images Plymouth) à partir des sources de Tuque lors de la compilation du paquet |
 
 Pour modifier les illustrations, modifiez-les d'abord ici, puis mettez à jour les copies là où elles sont utilisées.
 
+#### Compiler le paquet
+
+Le paquet `cannux-artwork` enregistre ses illustrations avec `update-alternatives`, comme le fait `desktop-base` de Debian : le thème, les fonds d'écran, les arrière-plans de connexion et de GRUB ainsi que le thème Plymouth deviennent les alternatives `desktop-theme`, `desktop-background`, `desktop-login-background`, `desktop-grub` et `default.plymouth`, de sorte que rien ne soit écrasé dans le système de base.
+
+Pour compiler :
+
+```
+sudo apt install debhelper librsvg2-bin
+dpkg-buildpackage -us -uc -b
+```
+
+Les thèmes et fonds d'écran installés par le paquet sont provisoires, dérivés de la mascotte Tuque; les illustrations définitives restent à concevoir.
+
 #### Utilisation
 
-Prévu à la phase 6. Les illustrations sont sous licence CC BY-SA 4.0. Le nom Cannux et Tuque sont aussi visés par la politique sur les marques du projet, dans le [dépôt principal](https://github.com/cannux/cannux).
+Installez le paquet `cannux-artwork` (voir « Compiler le paquet » ci-dessus). Les illustrations sont sous licence CC BY-SA 4.0. Le nom Cannux et Tuque sont aussi visés par la politique sur les marques du projet, dans le [dépôt principal](https://github.com/cannux/cannux).
 
 #### Contribuer
 

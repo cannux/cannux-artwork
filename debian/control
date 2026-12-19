@@ -1,0 +1,25 @@
+Source: cannux-artwork
+Section: x11
+Priority: optional
+Maintainer: Cannux developers <hello@cannux.ca>
+Build-Depends: debhelper-compat (= 13), librsvg2-bin
+Standards-Version: 4.6.2
+Homepage: https://github.com/cannux/cannux-artwork
+Vcs-Git: https://github.com/cannux/cannux-artwork.git
+Vcs-Browser: https://github.com/cannux/cannux-artwork
+
+Package: cannux-artwork
+Architecture: all
+Depends: librsvg2-common, ${misc:Depends}
+Recommends: plymouth-label
+Suggests: gnome | kde-standard | xfce4
+Description: Tuque, wallpapers and boot themes for Cannux
+ This package contains the visual identity of Cannux: Tuque the mascot,
+ wallpapers, and the GRUB and Plymouth boot themes.
+ .
+ The artwork is registered with update-alternatives, the same way
+ Debian's desktop-base does, so nothing in the base system is
+ overwritten and other themes can take precedence.
+ .
+ The themes and wallpapers are placeholders: the final artwork still
+ has to be designed.

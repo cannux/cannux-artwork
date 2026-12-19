@@ -1,0 +1,94 @@
+#!/bin/sh
+set -e
+
+# Tag to allow some debhelper commands to inject relevant code
+#DEBHELPER#
+
+if [ "$1" = "remove" ] || [ "$1" = "deconfigure" ]; then
+    # Remove vendor logos alternative, all slaves get removed automatically
+    update-alternatives --remove \
+            vendor-logos \
+            /usr/share/desktop-base/cannux-logos
+
+    # Remove background alternative for this theme
+    update-alternatives --remove \
+        desktop-background \
+        /usr/share/desktop-base/cannux-theme/wallpaper/contents/images/1920x1080.svg
+    # *Last* remove background *highest priority* alternative for active theme
+    update-alternatives --remove desktop-background /usr/share/desktop-base/active-theme/wallpaper/contents/images/1920x1080.svg
+
+    # Remove desktop-background.xml alternatives
+    update-alternatives --remove \
+        desktop-background.xml \
+        /usr/share/desktop-base/cannux-theme/wallpaper/gnome-background.xml
+    # *Lastly* remove *highest priority* alternative for active theme
+    update-alternatives --remove \
+        desktop-background.xml \
+        /usr/share/desktop-base/active-theme/wallpaper/gnome-background.xml
+
+    # Remove desktop-lockscreen.xml alternatives
+    update-alternatives --remove \
+        desktop-lockscreen.xml \
+        /usr/share/desktop-base/cannux-theme/lockscreen/gnome-background.xml
+    # *Last* remove *highest priority* alternative for active theme
+    update-alternatives --remove \
+        desktop-lockscreen.xml \
+        /usr/share/desktop-base/active-theme/lockscreen/gnome-background.xml
+
+    # Remove Plasma 5/KDE wallpaper alternatives
+    update-alternatives --remove \
+        desktop-plasma5-wallpaper \
+        /usr/share/desktop-base/cannux-theme/wallpaper
+    # *Last* remove *highest priority* alternative for active theme
+    update-alternatives --remove \
+        desktop-plasma5-wallpaper \
+        /usr/share/desktop-base/active-theme/wallpaper
+
+    # Remove login theme alternatives
+    update-alternatives --remove \
+        desktop-login-background \
+        /usr/share/desktop-base/cannux-theme/login/background.svg
+    # *Last* remove *highest priority* alternative for active theme
+    update-alternatives --remove \
+        desktop-login-background \
+        /usr/share/desktop-base/active-theme/login/background.svg
+
+    # Remove GRUB background alternatives
+    for ratio in 4x3 16x9; do
+        update-alternatives --remove \
+            desktop-grub \
+            /usr/share/desktop-base/cannux-theme/grub/grub-$ratio.png
+    done
+    ## *Lastly* remove *highest priority* alternatives
+    num_grub_efi_installed=$(dpkg-query --list "grub-efi*" 2> /dev/null | grep "^i" | wc -l)
+    if [ $num_grub_efi_installed -gt 0 ] ; then
+        remove_first_ratio=4x3
+        remove_last_ratio=16x9
+    else
+        remove_first_ratio=16x9
+        remove_last_ratio=4x3
+    fi
+    update-alternatives --remove \
+        desktop-grub.sh \
+        /usr/share/desktop-base/active-theme/grub/grub_background.sh
+    update-alternatives --remove \
+        desktop-grub \
+        /usr/share/desktop-base/active-theme/grub/grub-$remove_first_ratio.png
+    update-alternatives --remove \
+        desktop-grub \
+        /usr/share/desktop-base/active-theme/grub/grub-$remove_last_ratio.png
+
+    # Remove Plymouth theme alternative
+    update-alternatives --remove \
+        default.plymouth \
+        /usr/share/plymouth/themes/cannux/cannux.plymouth
+
+    # Remove theme alternative
+    # *Lastly* remove *highest priority* alternative
+    update-alternatives --remove \
+        desktop-theme \
+        /usr/share/desktop-base/cannux-theme
+
+fi
+
+exit 0

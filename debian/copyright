@@ -1,0 +1,19 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: cannux-artwork
+Upstream-Contact: Cannux developers <hello@cannux.ca>
+Source: https://github.com/cannux/cannux-artwork
+
+Files: *
+Copyright: 2026 The Cannux project
+License: CC-BY-SA-4.0
+
+License: CC-BY-SA-4.0
+ Creative Commons Attribution-ShareAlike 4.0 International
+ .
+ You are free to share and adapt this material for any purpose, even
+ commercially, under the terms that you give appropriate credit and
+ distribute your contributions under the same licence as the original.
+ .
+ The full licence text is available in the LICENCE file at the root of
+ this source package and at
+ https://creativecommons.org/licenses/by-sa/4.0/legalcode

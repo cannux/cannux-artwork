@@ -1,0 +1,102 @@
+# cannux.script - Cannux boot splash using the script plugin
+#
+# Placeholder theme: the final design still has to be drawn.
+# Shows a scaled background, the Tuque head logo in the centre and a
+# rotating spinner below it.
+
+#------------------------------- Background ----------------------------------------
+
+bg_image = Image("background.png");
+window_max_width = Window.GetX() * 2 + Window.GetWidth();
+window_max_height = Window.GetY() * 2 + Window.GetHeight();
+screen_ratio = window_max_width / window_max_height;
+bg_image_ratio = bg_image.GetWidth() / bg_image.GetHeight();
+if (screen_ratio > bg_image_ratio)
+    bg_scale_factor = window_max_width / bg_image.GetWidth();
+else
+    bg_scale_factor = window_max_height / bg_image.GetHeight();
+scaled_bg_image = bg_image.Scale(bg_image.GetWidth() * bg_scale_factor,
+                                 bg_image.GetHeight() * bg_scale_factor);
+
+bg_sprite = Sprite(scaled_bg_image);
+bg_sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - scaled_bg_image.GetWidth() / 2,
+                      Window.GetY() + Window.GetHeight() / 2 - scaled_bg_image.GetHeight() / 2,
+                      -10000);
+
+#------------------------------- Logo ----------------------------------------------
+
+logo_image = Image("logo.png");
+logo_height = Math.Min(Window.GetWidth(), Window.GetHeight()) * 0.35;
+logo_scale_factor = logo_height / logo_image.GetHeight();
+logo_image = logo_image.Scale(logo_image.GetWidth() * logo_scale_factor,
+                              logo_image.GetHeight() * logo_scale_factor);
+logo_sprite = Sprite(logo_image);
+logo_sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - logo_image.GetWidth() / 2,
+                        Window.GetY() + Window.GetHeight() * 0.32 - logo_image.GetHeight() / 2,
+                        -100);
+
+#------------------------------- Spinner -------------------------------------------
+
+spinner_frames = 36;
+for (i = 0; i < spinner_frames; i++) {
+    if (i < 10)
+        spinner_image[i] = Image("spinner-0" + i + ".png");
+    else
+        spinner_image[i] = Image("spinner-" + i + ".png");
+}
+
+spinner_sprite = Sprite(spinner_image[0]);
+spinner_x = Window.GetX() + Window.GetWidth() / 2 - spinner_image[0].GetWidth() / 2;
+spinner_y = Window.GetY() + Window.GetHeight() * 0.72 - spinner_image[0].GetHeight() / 2;
+spinner_sprite.SetPosition(spinner_x, spinner_y, -90);
+
+spinner_index = 0;
+
+fun refresh_spinner() {
+    spinner_index = (spinner_index + 1) % spinner_frames;
+    spinner_sprite.SetImage(spinner_image[spinner_index]);
+}
+
+Plymouth.SetRefreshFunction(refresh_spinner);
+
+#------------------------------- Text ----------------------------------------------
+
+text_colour.red = 1.0;
+text_colour.green = 1.0;
+text_colour.blue = 1.0;
+
+fun ImageFromText(text) {
+    return Image.Text(text, text_colour.red, text_colour.green, text_colour.blue);
+}
+
+message_sprite = Sprite();
+message_sprite.SetPosition(Window.GetX() + 10, Window.GetY() + Window.GetHeight() - 40, 10000);
+
+fun display_message(text) {
+    message_sprite.SetImage(ImageFromText(text));
+}
+
+Plymouth.SetMessageFunction(display_message);
+
+#------------------------------- Password prompt -----------------------------------
+
+prompt_active = 0;
+
+fun prompt_callback(prompt, bullets) {
+    prompt_active = 1;
+    prompt_image = ImageFromText(prompt);
+    prompt_sprite = Sprite(prompt_image);
+    prompt_sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - prompt_image.GetWidth() / 2,
+                              Window.GetY() + Window.GetHeight() * 0.55,
+                              0);
+
+    bullet_image = Image.Text("•", text_colour.red, text_colour.green, text_colour.blue);
+    for (i = 0; i < bullets || i < 32; i++) {
+        bullet_sprite[i] = Sprite(bullet_image);
+        bullet_sprite[i].SetPosition(Window.GetX() + Window.GetWidth() / 2 - bullets * bullet_image.GetWidth() / 2 + i * bullet_image.GetWidth(),
+                                     Window.GetY() + Window.GetHeight() * 0.60,
+                                     0);
+    }
+}
+
+Plymouth.SetDisplayPasswordFunction(prompt_callback);
