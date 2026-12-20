@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Cannux
+Description=Boot splash for Cannux: Tuque on a navy background with a spinning progress indicator. Placeholder artwork, the final design is still to be drawn.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/cannux
+ScriptFile=/usr/share/plymouth/themes/cannux/cannux.script

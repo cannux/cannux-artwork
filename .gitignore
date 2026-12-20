@@ -1,0 +1,9 @@
+debian/files
+debian/.debhelper/
+debian/cannux-artwork/
+debian/debhelper-build-stamp
+debian/tmp/
+obj-x86_64-linux-gnu/
+../*.deb
+../*.buildinfo
+../*.changes
