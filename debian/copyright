@@ -1,11 +1,42 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: cannux-artwork
-Upstream-Contact: Cannux developers <hello@cannux.ca>
+Upstream-Contact: Cannux maintainers <maintainers@cannux.ca>
 Source: https://github.com/cannux/cannux-artwork
 
-Files: *
+Files: branding/* tuque/* web/* LICENCE CREDITS.md
 Copyright: 2026 The Cannux project
 License: CC-BY-SA-4.0
+
+Files: debian/* plymouth/* tools/*
+Copyright: 2026 The Cannux project
+License: GPL-2+
+
+Files: debian/postinst debian/postrm debian/prerm
+Copyright: 2026 The Cannux project
+ 2010-2024 Yves-Alexis Perez <corsac@debian.org>
+ 2012-2022 Aurélien COUDERC <coucouf@debian.org>
+ 2012 Paul Tagliamonte <paultag@debian.org>
+ 2010-2014 Loïc Minier <lool@debian.org>
+License: GPL-2+
+Comment: These maintainer scripts are adapted from the ones shipped in
+ Debian's desktop-base package.
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ .
+ On Debian systems, the complete text of the GNU General Public
+ License version 2 can be found in /usr/share/common-licenses/GPL-2.
 
 License: CC-BY-SA-4.0
  Creative Commons Attribution-ShareAlike 4.0 International

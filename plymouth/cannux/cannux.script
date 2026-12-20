@@ -81,6 +81,7 @@ Plymouth.SetMessageFunction(display_message);
 #------------------------------- Password prompt -----------------------------------
 
 prompt_active = 0;
+shown_bullets = 0;
 
 fun prompt_callback(prompt, bullets) {
     prompt_active = 1;
@@ -91,12 +92,15 @@ fun prompt_callback(prompt, bullets) {
                               0);
 
     bullet_image = Image.Text("•", text_colour.red, text_colour.green, text_colour.blue);
-    for (i = 0; i < bullets || i < 32; i++) {
+    for (i = 0; i < bullets; i++) {
         bullet_sprite[i] = Sprite(bullet_image);
         bullet_sprite[i].SetPosition(Window.GetX() + Window.GetWidth() / 2 - bullets * bullet_image.GetWidth() / 2 + i * bullet_image.GetWidth(),
                                      Window.GetY() + Window.GetHeight() * 0.60,
                                      0);
     }
+    for (i = bullets; i < shown_bullets; i++)
+        bullet_sprite[i].SetOpacity(0);
+    shown_bullets = bullets;
 }
 
 Plymouth.SetDisplayPasswordFunction(prompt_callback);

@@ -55,7 +55,7 @@ The themes and wallpapers installed by the package are placeholders derived from
 
 ## Using it
 
-Install the `cannux-artwork` package (see "Building the package" below). The artwork is licensed under CC BY-SA 4.0. The Cannux name and Tuque are also covered by the project's trademark policy in the [main repository](https://github.com/cannux/cannux).
+Install the `cannux-artwork` package (see "Building the package" above). The artwork is licensed under CC BY-SA 4.0. The Cannux name and Tuque are also covered by the project's trademark policy in the [main repository](https://github.com/cannux/cannux).
 
 ## Contributing
 
