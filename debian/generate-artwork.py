@@ -1,34 +1,31 @@
 #!/usr/bin/env python3
 # Generate the Cannux artwork installed by the cannux-artwork package.
 #
-# The themes and wallpapers are placeholders: the final artwork still has
-# to be designed (see cannux-artwork issue #1). Everything is assembled
-# from the Tuque SVG sources in this repository, rendered with
-# rsvg-convert at build time.
+# The wallpaper, lock screen, login, GRUB, Plymouth and boot-menu images come
+# from the PNG images in art/, which can be redrawn in any editor. Each comes in
+# a 16:9 and a 4:3 version; this script crops and scales the closer one to every
+# size the package installs. Logos and emblems come from the Tuque SVGs, and
+# the ASCII art in ascii/ is installed as it is.
 #
 # Usage: generate-artwork.py <source-dir> <output-dir>
 #
 # The output directory is populated with the /usr/share tree the package
 # installs.
 
+import base64
 import os
 import shutil
 import subprocess
 import sys
 
 
+# One size per common screen shape; desktops scale to the exact screen.
 WALLPAPER_SIZES = [
-    (1280, 800),
     (1280, 1024),
     (1600, 1200),
     (1920, 1080),
-    (1920, 1200),
-    (2560, 1440),
     (2560, 1600),
-    (3200, 1800),
-    (3200, 2000),
     (3840, 2160),
-    (5120, 2880),
 ]
 
 # Cannux brand colours, from branding/github.
@@ -71,99 +68,32 @@ def tuque_viewbox(srcdir):
     return vb
 
 
-def wallpaper_svg(srcdir, width, height, logo=True):
-    """Placeholder wallpaper: deep navy gradient, a red band low on the
-    canvas and Tuque standing at the right. Aspect ratios other than
-    16:9 are produced by widening the viewBox."""
-    inner = tuque_inner(srcdir)
-    vb = tuque_viewbox(srcdir)
-    vb_parts = [float(v) for v in vb.split()]
-    vb_w, vb_h = vb_parts[2], vb_parts[3]
-
-    mascot_h = height * 0.62
-    mascot_w = mascot_h * vb_w / vb_h
-    mascot_x = width - mascot_w - width * 0.07
-    mascot_y = height - mascot_h - height * 0.06
-
-    logo_markup = ""
-    if logo:
-        logo_markup = nested_svg(
-            inner, vb, mascot_x, mascot_y, mascot_w, mascot_h
-        )
-
-    band_y = height * 0.88
-    return """<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="{slate}"/>
-      <stop offset="0.55" stop-color="{navy}"/>
-      <stop offset="1" stop-color="{navy}"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.72" cy="0.28" r="0.75">
-      <stop offset="0" stop-color="{offwhite}" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="{offwhite}" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="{w}" height="{h}" fill="url(#sky)"/>
-  <rect width="{w}" height="{h}" fill="url(#glow)"/>
-  <circle cx="{mx}" cy="{my}" r="{mr}" fill="{offwhite}" opacity="0.9"/>
-  <rect x="0" y="{band_y}" width="{w}" height="{band_h}" fill="{red}" opacity="0.85"/>
-  {logo}
-</svg>
-""".format(
-        w=width,
-        h=height,
-        navy=NAVY,
-        red=RED,
-        slate=SLATE,
-        offwhite=OFFWHITE,
-        band_y=band_y,
-        band_h=height - band_y,
-        mx=width * 0.2,
-        my=height * 0.18,
-        mr=min(width, height) * 0.06,
-        logo=logo_markup,
-    )
+def art_source(srcdir, name, width, height):
+    """art/<name>-16x9.png or art/<name>-4x3.png, whichever is closer to the target shape."""
+    aspect = width / height
+    best = min(("16x9", 16 / 9), ("4x3", 4 / 3), key=lambda a: abs(a[1] - aspect))[0]
+    return os.path.join(srcdir, "art", "%s-%s.png" % (name, best))
 
 
-def lockscreen_svg(srcdir, width, height):
-    """Placeholder lockscreen: same scene, dimmer, no mascot."""
-    inner = tuque_inner(srcdir)
-    vb = tuque_viewbox(srcdir)
-    vb_parts = [float(v) for v in vb.split()]
-    vb_w, vb_h = vb_parts[2], vb_parts[3]
-
-    mascot_h = height * 0.38
-    mascot_w = mascot_h * vb_w / vb_h
-    mascot_x = width / 2 - mascot_w / 2
-    mascot_y = height - mascot_h - height * 0.08
-
-    return """<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="{navy}"/>
-      <stop offset="1" stop-color="#000000"/>
-    </linearGradient>
-  </defs>
-  <rect width="{w}" height="{h}" fill="url(#sky)"/>
-  <rect x="0" y="{band_y}" width="{w}" height="{band_h}" fill="{red}" opacity="0.55"/>
-  {logo}
-</svg>
-""".format(
-        w=width,
-        h=height,
-        navy=NAVY,
-        red=RED,
-        band_y=height * 0.92,
-        band_h=height * 0.08,
-        logo=nested_svg(inner, vb, mascot_x, mascot_y, mascot_w, mascot_h),
-    )
+def png_data_uri(path):
+    with open(path, "rb") as f:
+        return "data:image/png;base64," + base64.b64encode(f.read()).decode("ascii")
 
 
-def login_svg(srcdir, width, height, logo=True):
-    """Placeholder login background."""
-    svg = wallpaper_svg(srcdir, width, height, logo=logo)
-    return svg
+def cover_svg(png_path, width, height):
+    """An SVG that fills width x height with the image, cropping its edges if the shapes differ."""
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">'
+            '<image href="%s" x="0" y="0" width="%d" height="%d" preserveAspectRatio="xMidYMid slice"/>'
+            "</svg>\n" % (width, height, width, height, png_data_uri(png_path), width, height)
+            )
+
+
+def fit(srcdir, name, width, height, out_png):
+    """Render art/<name> to out_png at exactly width x height."""
+    tmp = out_png + ".svg"
+    write(tmp, cover_svg(art_source(srcdir, name, width, height), width, height))
+    render(tmp, out_png, width=width)
+    os.remove(tmp)
 
 
 def write(path, data):
@@ -189,7 +119,7 @@ def gnome_background_xml(prefix, subdir, sizes):
     ]
     for w, h in sizes:
         lines.append(
-            '      <size width="%d" height="%d">%s/%s/contents/images/%dx%d.svg</size>'
+            '      <size width="%d" height="%d">%s/%s/contents/images/%dx%d.png</size>'
             % (w, h, prefix, subdir, w, h)
         )
     lines += ["    </file>", "  </static>", "</background>", ""]
@@ -219,43 +149,35 @@ def main():
     theme = os.path.join(share, "desktop-base/cannux-theme")
     theme_prefix = "/usr/share/desktop-base/cannux-theme"
 
-    for subdir, scene in (
-        ("wallpaper", wallpaper_svg),
-        ("lockscreen", lockscreen_svg),
-    ):
+    for subdir in ("wallpaper", "lockscreen"):
         for w, h in WALLPAPER_SIZES:
-            write(
-                os.path.join(
-                    theme, subdir, "contents/images/%dx%d.svg" % (w, h)
-                ),
-                scene(srcdir, w, h),
-            )
+            fit(srcdir, subdir, w, h,
+                os.path.join(theme, subdir, "contents/images/%dx%d.png" % (w, h)))
         write(
             os.path.join(theme, subdir, "gnome-background.xml"),
             gnome_background_xml(theme_prefix, subdir, WALLPAPER_SIZES),
         )
         write(os.path.join(theme, subdir, "metadata.json"), METADATA)
 
-    for w, h in ((1920, 1080),):
-        write(
-            os.path.join(theme, "login/background.svg"),
-            login_svg(srcdir, w, h, logo=True),
-        )
-        write(
-            os.path.join(theme, "login/background-nologo.svg"),
-            login_svg(srcdir, w, h, logo=False),
-        )
+    # Login backgrounds stay SVG files (desktop-base's alternative expects that), each
+    # holding the image at 1920x1080.
+    for name, art_name in (("background.svg", "plaid"), ("background-nologo.svg", "plaid-plain")):
+        png = os.path.join(theme, "login", name + ".png")
+        fit(srcdir, art_name, 1920, 1080, png)
+        write(os.path.join(theme, "login", name), cover_svg(png, 1920, 1080))
+        os.remove(png)
 
     # GRUB backgrounds: the same scene, rendered as PNG at the two
     # aspect ratios update-alternatives distinguishes.
     grub_dir = os.path.join(theme, "grub")
     os.makedirs(grub_dir, exist_ok=True)
     for name, (w, h) in (("4x3", (1600, 1200)), ("16x9", (1920, 1080))):
-        svg_path = os.path.join(grub_dir, "grub-%s.svg" % name)
-        png_path = os.path.join(grub_dir, "grub-%s.png" % name)
-        write(svg_path, wallpaper_svg(srcdir, w, h))
-        render(svg_path, png_path, width=w)
-        os.remove(svg_path)
+        fit(srcdir, "plaid", w, h, os.path.join(grub_dir, "grub-%s.png" % name))
+    # Boot menus of the Cannux live and installer images (BIOS and UEFI), in both
+    # shapes; cannux-live scales the closer one to each boot loader's size.
+    for name, (w, h) in (("16x9", (1920, 1080)), ("4x3", (1600, 1200))):
+        fit(srcdir, "plaid", w, h, os.path.join(theme, "boot", "background-%s.png" % name))
+
     write(
         os.path.join(grub_dir, "grub_background.sh"),
         "WALLPAPER=/usr/share/images/desktop-base/desktop-grub.png\n"
@@ -352,6 +274,13 @@ def main():
         os.remove(link)
     os.symlink("../desktop-base/cannux-theme/wallpaper", link)
 
+    # ASCII art for terminals (see ascii/README.md).
+    ascii_dir = os.path.join(share, "cannux/ascii")
+    os.makedirs(ascii_dir, exist_ok=True)
+    for name in sorted(os.listdir(os.path.join(srcdir, "ascii"))):
+        if name.endswith(".txt"):
+            shutil.copy(os.path.join(srcdir, "ascii", name), os.path.join(ascii_dir, name))
+
     # Plymouth theme: copy the script files and render the images.
     ply_src = os.path.join(srcdir, "plymouth/cannux")
     ply_dir = os.path.join(share, "plymouth/themes/cannux")
@@ -359,10 +288,7 @@ def main():
     for name in ("cannux.plymouth", "cannux.script"):
         shutil.copy(os.path.join(ply_src, name), os.path.join(ply_dir, name))
 
-    bg_svg = os.path.join(ply_dir, "background.svg")
-    write(bg_svg, lockscreen_svg(srcdir, 1920, 1080))
-    render(bg_svg, os.path.join(ply_dir, "background.png"))
-    os.remove(bg_svg)
+    fit(srcdir, "plaid-plain", 1920, 1080, os.path.join(ply_dir, "background.png"))
 
     logo_svg = os.path.join(ply_dir, "logo.svg")
     write(logo_svg, open(head).read())

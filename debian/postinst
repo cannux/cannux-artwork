@@ -57,7 +57,7 @@ if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-remov
         /usr/share/desktop-base/cannux-theme 40
 
     # Use active theme as highest priority for background
-    active_background=/usr/share/desktop-base/active-theme/wallpaper/contents/images/1920x1080.svg
+    active_background=/usr/share/desktop-base/active-theme/wallpaper/contents/images/1920x1080.png
     if [ -e ${active_background} ]; then
         update-alternatives --install \
             /usr/share/images/desktop-base/desktop-background \
@@ -67,7 +67,7 @@ if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-remov
     update-alternatives --install \
         /usr/share/images/desktop-base/desktop-background \
         desktop-background \
-        /usr/share/desktop-base/cannux-theme/wallpaper/contents/images/1920x1080.svg 50
+        /usr/share/desktop-base/cannux-theme/wallpaper/contents/images/1920x1080.png 50
 
     # Set up an alternative for the XML version of the background
     # (for GNOME)

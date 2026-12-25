@@ -4,4 +4,4 @@
 	dh $@
 
 override_dh_auto_install:
-	python3 tools/generate-artwork.py . debian/tmp
+	python3 debian/generate-artwork.py . debian/tmp

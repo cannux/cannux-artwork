@@ -13,7 +13,7 @@
   <a href="https://cannux.ca/fr/">Français</a>
 </p>
 
-> **Status: early.** The source artwork for Tuque, the website icons and the GitHub images is here. The Debian package exists and registers placeholder boot themes and wallpapers with `update-alternatives`; the final themes and wallpapers still need designing.
+> **Status: in use.** The `cannux-artwork` package provides the Cannux wallpaper, lock screen, login, GRUB and Plymouth themes and the boot-menu background of the Cannux test images.
 
 ## What it is
 
@@ -36,7 +36,9 @@ This repository is the source of truth for Cannux artwork. Other repositories, s
 | `branding/github/*.svg` | Editable sources for the GitHub images. Tuque is embedded, and the text uses the Inter font. Export with `rsvg-convert` or Inkscape. |
 | `debian/` | Debian packaging for the `cannux-artwork` package |
 | `plymouth/cannux/` | Plymouth boot theme source (script plugin) |
-| `tools/generate-artwork.py` | Builds the packaged artwork (wallpapers, GRUB backgrounds, emblems, Plymouth images) from the Tuque sources at package build time |
+| `ascii/` | The maple leaf and the Cannux name as ASCII art for terminals: the `fastfetch` logo and the login banner (see `ascii/README.md`) |
+| `debian/generate-artwork.py` | Run by the package build: crops and scales the images in `art/` to every installed size, and renders the logos and emblems |
+| `art/` | **The source images** for the wallpaper, lock screen, login, GRUB, Plymouth and boot menus, as PNG files (see below) |
 
 To change the artwork, change it here first, then update the copies where it is used.
 
@@ -51,7 +53,27 @@ sudo apt install debhelper librsvg2-bin
 dpkg-buildpackage -us -uc -b
 ```
 
-The themes and wallpapers installed by the package are placeholders derived from the Tuque mascot; the final artwork still needs designing.
+## The look
+
+- **Wallpaper and lock screen:** a northern night over a boreal treeline and a lake. The foreground tree is the current release's codename tree (decision 0003): a juniper for 0.1. Tuque sits, small, on the dock; the lock screen leaves him out.
+- **Login, GRUB, Plymouth and boot menus:** dark, with a small maple leaf and the buffalo-plaid band from Tuque's shirt. The centre stays clear for menus and the login box.
+
+### Changing the images
+
+The package is built from the PNG images in `art/`. Redraw or replace any of them in your editor of choice, keeping the file names:
+
+| Image | Used for |
+| --- | --- |
+| `wallpaper-*.png` | Desktop wallpaper |
+| `lockscreen-*.png` | Lock screen |
+| `plaid-*.png` | Login screen, GRUB and the boot menus of Cannux images |
+| `plaid-plain-*.png` | Plymouth boot splash background (Tuque is added on top) and the login screen without logo |
+
+Each comes in two shapes: `-16x9` (3840×2160) and `-4x3` (2880×2160). The build crops and scales the closer one to every size it installs, so:
+
+- **Keep important things away from the edges**, so they survive cropping to other screen shapes.
+- **Keep the centre clear** on the `plaid` images: menus and the login box sit there.
+- **No text in the images**, or convert it to shapes first, so it looks the same everywhere.
 
 ## Using it
 
@@ -97,7 +119,9 @@ Ce dépôt est la source de référence des illustrations de Cannux. Les autres 
 | `branding/github/*.svg` | Sources modifiables des images GitHub. Tuque y est intégré, et le texte utilise la police Inter. Exportez avec `rsvg-convert` ou Inkscape. |
 | `debian/` | Empaquetage Debian du paquet `cannux-artwork` |
 | `plymouth/cannux/` | Sources du thème de démarrage Plymouth (greffon script) |
-| `tools/generate-artwork.py` | Produit les illustrations du paquet (fonds d'écran, arrière-plans GRUB, emblèmes, images Plymouth) à partir des sources de Tuque lors de la compilation du paquet |
+| `art/` | Les images sources des fonds d'écran, de l'écran de verrouillage, de l'ouverture de session, de GRUB, de Plymouth et des menus de démarrage (PNG) |
+| `ascii/` | La feuille d'érable et le nom Cannux en art ASCII pour les terminaux : logo de `fastfetch` et bannière d'ouverture de session |
+| `debian/generate-artwork.py` | Exécuté lors de la compilation du paquet : recadre et redimensionne les images de `art/` à chaque taille installée, et produit les logos et emblèmes |
 
 Pour modifier les illustrations, modifiez-les d'abord ici, puis mettez à jour les copies là où elles sont utilisées.
 

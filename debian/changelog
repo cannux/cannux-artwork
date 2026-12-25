@@ -1,3 +1,25 @@
+cannux-artwork (0.2.0) juniper; urgency=medium
+
+  * Replace the placeholder artwork with the Cannux designs:
+    - Wallpaper: a northern night over a boreal treeline and a lake, with
+      the release's codename tree in the foreground (juniper for 0.1) and
+      Tuque, small, on the dock. The lock screen is the same scene without
+      Tuque.
+    - Login, GRUB and Plymouth: a dark background with a small maple leaf
+      and the buffalo-plaid band, leaving the centre clear for menus.
+    - New boot/background-16x9.png and -4x3.png for the boot menus of
+      Cannux images.
+  * Build the images from editable PNG sources in art/ (16:9 and 4:3),
+    cropped and scaled to each installed size. Wallpapers and lock screens
+    are now PNG files, in one size per common screen shape.
+  * Install the ASCII art from ascii/ in /usr/share/cannux/ascii/ (stubs
+    for now): the fastfetch logo, a small version and the login banner.
+  * Move the build script to debian/generate-artwork.py.
+  * Plymouth: show Tuque once, small, above the spinner. The background
+    image no longer includes him as well.
+
+ -- Cannux maintainers <maintainers@cannux.ca>  Mon, 21 Dec 2026 19:00:00 -0500
+
 cannux-artwork (0.1.0) UNRELEASED; urgency=medium
 
   * Initial packaging: wallpapers, GRUB and Plymouth themes and vendor

@@ -3,11 +3,11 @@ Upstream-Name: cannux-artwork
 Upstream-Contact: Cannux maintainers <maintainers@cannux.ca>
 Source: https://github.com/cannux/cannux-artwork
 
-Files: branding/* tuque/* web/* LICENCE CREDITS.md
+Files: art/* ascii/* branding/* tuque/* web/* LICENCE CREDITS.md
 Copyright: 2026 The Cannux project
 License: CC-BY-SA-4.0
 
-Files: debian/* plymouth/* tools/*
+Files: debian/* plymouth/*
 Copyright: 2026 The Cannux project
 License: GPL-2+
 

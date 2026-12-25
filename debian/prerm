@@ -13,9 +13,9 @@ if [ "$1" = "remove" ] || [ "$1" = "deconfigure" ]; then
     # Remove background alternative for this theme
     update-alternatives --remove \
         desktop-background \
-        /usr/share/desktop-base/cannux-theme/wallpaper/contents/images/1920x1080.svg
+        /usr/share/desktop-base/cannux-theme/wallpaper/contents/images/1920x1080.png
     # *Last* remove background *highest priority* alternative for active theme
-    update-alternatives --remove desktop-background /usr/share/desktop-base/active-theme/wallpaper/contents/images/1920x1080.svg
+    update-alternatives --remove desktop-background /usr/share/desktop-base/active-theme/wallpaper/contents/images/1920x1080.png
 
     # Remove desktop-background.xml alternatives
     update-alternatives --remove \
