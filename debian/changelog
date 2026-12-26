@@ -1,3 +1,16 @@
+cannux-artwork (0.2.2) juniper; urgency=medium
+
+  * Put Cannux's own maple leaf on Tuque's tuque in the SVG sources
+    (tuque/tuque.svg, tuque/tuque-head.svg), and use the deeper red of the
+    redrawn artwork. The logos, emblems and Plymouth theme built from them
+    follow.
+  * Rebuild the favicon, the icon for phones and tablets, the GitHub avatar
+    and the social preview card from the new Tuque.
+  * Add the editable sources of the badge and the banner
+    (branding/cannux-circle.svg, branding/cannux-banner.svg).
+
+ -- Cannux maintainers <maintainers@cannux.ca>  Sat, 26 Dec 2026 10:00:00 -0500
+
 cannux-artwork (0.2.1) juniper; urgency=medium
 
   * Redraw the maple leaf as Cannux's own, distinct from the 11-point leaf

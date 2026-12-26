@@ -34,6 +34,8 @@ This repository is the source of truth for Cannux artwork. Other repositories, s
 | `branding/github/cannux-avatar.png` | GitHub organization avatar (1000×1000) |
 | `branding/github/cannux-social-preview.png` | Repository social preview card (1280×640) |
 | `branding/github/*.svg` | Editable sources for the GitHub images. Tuque is embedded, and the text uses the Inter font. Export with `rsvg-convert` or Inkscape. |
+| `branding/cannux-circle.png`, `.svg` | The Cannux badge: Tuque in a ring reading "cannux.ca · Polite by default, secure by design" (3300×2550). The text in the SVG uses Arial Bold. |
+| `branding/cannux-banner.jpg`, `.svg` | The Cannux banner: Tuque beside the CANNUX.CA wordmark (8000×2500) |
 | `debian/` | Debian packaging for the `cannux-artwork` package |
 | `plymouth/cannux/` | Plymouth boot theme source (script plugin) |
 | `ascii/` | The maple leaf and the Cannux name as ASCII art for terminals: the `fastfetch` logo and the login banner (see `ascii/README.md`) |
@@ -117,6 +119,8 @@ Ce dépôt est la source de référence des illustrations de Cannux. Les autres 
 | `branding/github/cannux-avatar.png` | Avatar de l'organisation GitHub (1000×1000) |
 | `branding/github/cannux-social-preview.png` | Carte d'aperçu pour les réseaux sociaux (1280×640) |
 | `branding/github/*.svg` | Sources modifiables des images GitHub. Tuque y est intégré, et le texte utilise la police Inter. Exportez avec `rsvg-convert` ou Inkscape. |
+| `branding/cannux-circle.png`, `.svg` | L'écusson de Cannux : Tuque dans un anneau portant « cannux.ca · Polite by default, secure by design » (3300×2550). Le texte du SVG utilise Arial Bold. |
+| `branding/cannux-banner.jpg`, `.svg` | La bannière de Cannux : Tuque à côté du mot-symbole CANNUX.CA (8000×2500) |
 | `debian/` | Empaquetage Debian du paquet `cannux-artwork` |
 | `plymouth/cannux/` | Sources du thème de démarrage Plymouth (greffon script) |
 | `art/` | Les images sources des fonds d'écran, de l'écran de verrouillage, de l'ouverture de session, de GRUB, de Plymouth et des menus de démarrage (PNG) |
