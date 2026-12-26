@@ -4,11 +4,11 @@ Text versions of the Cannux maple leaf and name for terminals. They are installe
 
 | File | Size | Used for |
 | --- | --- | --- |
-| `logo.txt` | 34 columns × 19 lines | The logo `fastfetch` shows next to system information |
-| `small-logo.txt` | 20 columns × 11 lines | The same logo for narrow terminals |
+| `logo.txt` | 34 columns × 16 lines | The logo `fastfetch` shows next to system information |
+| `small-logo.txt` | 20 columns × 9 lines | The same logo for narrow terminals |
 | `banner.txt` | 56 columns × 7 lines | The text-console login banner, above the login prompt (planned) |
 
-The maple leaf is the one from the plaid wallpapers. Tuque has too much detail to work as text, so he appears in the pictures instead.
+The maple leaf is Cannux's own, the one from the plaid wallpapers. Tuque has too much detail to work as text, so he appears in the pictures instead.
 
 ## Colours
 
