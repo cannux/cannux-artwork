@@ -1,8 +1,9 @@
 # cannux.script - Cannux boot splash using the script plugin
 #
-# Shows the dark background with the buffalo-plaid band, Tuque's head,
-# small, in the centre, and a rotating spinner below it. Tuque is drawn
-# only here: the background image doesn't include him.
+# Shows the dark background with the buffalo-plaid band, Tuque in full in
+# the upper middle, and a rotating spinner below him. Tuque is drawn only
+# here: the background image doesn't include him. Everything stays above
+# the plaid band, which starts about 79% of the way down.
 
 #------------------------------- Background ----------------------------------------
 
@@ -26,13 +27,13 @@ bg_sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - scaled_bg_image.Ge
 #------------------------------- Logo ----------------------------------------------
 
 logo_image = Image("logo.png");
-logo_height = Math.Min(Window.GetWidth(), Window.GetHeight()) * 0.2;
+logo_height = Math.Min(Window.GetWidth(), Window.GetHeight()) * 0.34;
 logo_scale_factor = logo_height / logo_image.GetHeight();
 logo_image = logo_image.Scale(logo_image.GetWidth() * logo_scale_factor,
                               logo_image.GetHeight() * logo_scale_factor);
 logo_sprite = Sprite(logo_image);
 logo_sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - logo_image.GetWidth() / 2,
-                        Window.GetY() + Window.GetHeight() * 0.4 - logo_image.GetHeight() / 2,
+                        Window.GetY() + Window.GetHeight() * 0.37 - logo_image.GetHeight() / 2,
                         -100);
 
 #------------------------------- Spinner -------------------------------------------
@@ -47,7 +48,7 @@ for (i = 0; i < spinner_frames; i++) {
 
 spinner_sprite = Sprite(spinner_image[0]);
 spinner_x = Window.GetX() + Window.GetWidth() / 2 - spinner_image[0].GetWidth() / 2;
-spinner_y = Window.GetY() + Window.GetHeight() * 0.6 - spinner_image[0].GetHeight() / 2;
+spinner_y = Window.GetY() + Window.GetHeight() * 0.63 - spinner_image[0].GetHeight() / 2;
 spinner_sprite.SetPosition(spinner_x, spinner_y, -90);
 
 spinner_index = 0;
@@ -88,14 +89,14 @@ fun prompt_callback(prompt, bullets) {
     prompt_image = ImageFromText(prompt);
     prompt_sprite = Sprite(prompt_image);
     prompt_sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - prompt_image.GetWidth() / 2,
-                              Window.GetY() + Window.GetHeight() * 0.55,
+                              Window.GetY() + Window.GetHeight() * 0.69,
                               0);
 
     bullet_image = Image.Text("•", text_colour.red, text_colour.green, text_colour.blue);
     for (i = 0; i < bullets; i++) {
         bullet_sprite[i] = Sprite(bullet_image);
         bullet_sprite[i].SetPosition(Window.GetX() + Window.GetWidth() / 2 - bullets * bullet_image.GetWidth() / 2 + i * bullet_image.GetWidth(),
-                                     Window.GetY() + Window.GetHeight() * 0.60,
+                                     Window.GetY() + Window.GetHeight() * 0.73,
                                      0);
     }
     for (i = bullets; i < shown_bullets; i++)

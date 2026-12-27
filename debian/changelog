@@ -1,3 +1,11 @@
+cannux-artwork (0.2.3) juniper; urgency=medium
+
+  * Show Tuque in full on the Plymouth boot screen, instead of only his
+    head, at a third of the screen's height. The spinner and the
+    passphrase prompt move down to make room, above the plaid band.
+
+ -- Cannux maintainers <maintainers@cannux.ca>  Sun, 27 Dec 2026 11:00:00 -0500
+
 cannux-artwork (0.2.2) juniper; urgency=medium
 
   * Put Cannux's own maple leaf on Tuque's tuque in the SVG sources

@@ -290,9 +290,11 @@ def main():
 
     fit(srcdir, "plaid-plain", 1920, 1080, os.path.join(ply_dir, "background.png"))
 
+    # Tuque in full, rendered large enough to stay sharp on a 4K screen at the size cannux.script
+    # draws him (a third of the screen's height).
     logo_svg = os.path.join(ply_dir, "logo.svg")
-    write(logo_svg, open(head).read())
-    render(logo_svg, os.path.join(ply_dir, "logo.png"), width=256)
+    write(logo_svg, open(os.path.join(srcdir, "tuque", "tuque.svg")).read())
+    render(logo_svg, os.path.join(ply_dir, "logo.png"), width=720)
     os.remove(logo_svg)
 
     # Spinner frames: a red maple-red arc rotating around a ring.
