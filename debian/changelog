@@ -1,3 +1,12 @@
+cannux-artwork (0.2.5) juniper; urgency=medium
+
+  * Give the Cannux desktop and Plymouth themes precedence over Debian's
+    desktop-base themes, now that the artwork is final. They were
+    registered at a lower priority, so on desktops that bring in
+    desktop-base, such as GNOME, Debian's theme was used instead.
+
+ -- Cannux maintainers <maintainers@cannux.ca>  Tue, 29 Dec 2026 09:50:00 -0500
+
 cannux-artwork (0.2.4) juniper; urgency=medium
 
   * Centre Tuque's body on the boot screen, rather than the whole image:

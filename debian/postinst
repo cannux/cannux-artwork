@@ -47,14 +47,14 @@ if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-remov
                 emblem-vendor-white-scalable \
                 /usr/share/icons/cannux/scalable/emblems/emblem-cannux-white.svg
 
-    # Theme alternative. The cannux theme is registered at a lower
-    # priority than the desktop-base themes it derives its layout
-    # from, so that the explicit active theme of the system keeps
-    # precedence until the Cannux artwork is final.
+    # Theme alternative. The Cannux theme takes precedence over Debian's
+    # desktop-base themes, which desktops such as GNOME bring in. An
+    # administrator's own choice (update-alternatives --config
+    # desktop-theme) is kept: it puts the alternative in manual mode.
     update-alternatives --install \
         /usr/share/desktop-base/active-theme \
         desktop-theme \
-        /usr/share/desktop-base/cannux-theme 40
+        /usr/share/desktop-base/cannux-theme 100
 
     # Use active theme as highest priority for background
     active_background=/usr/share/desktop-base/active-theme/wallpaper/contents/images/1920x1080.png
@@ -162,12 +162,12 @@ if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-remov
             /usr/share/desktop-base/cannux-theme/grub/grub_background.sh
     done
 
-    # Plymouth boot theme. Lower priority than the default Debian
-    # theme until the Cannux artwork is final.
+    # Plymouth boot theme, taking precedence over Debian's, like the
+    # desktop theme above.
     update-alternatives --install \
         /usr/share/plymouth/themes/default.plymouth \
         default.plymouth \
-        /usr/share/plymouth/themes/cannux/cannux.plymouth 40
+        /usr/share/plymouth/themes/cannux/cannux.plymouth 100
 
     # Apply GRUB background update into /boot
     # Try detecting active grub packages (so not -doc, -common, -bin) as a hint
