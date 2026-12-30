@@ -60,6 +60,11 @@ fun refresh_spinner() {
     spinner_sprite.SetImage(spinner_image[spinner_index]);
 }
 
+# The spinner is hidden while the boot waits for a passphrase (see the password prompt below).
+fun show_spinner(shown) {
+    spinner_sprite.SetOpacity(shown);
+}
+
 Plymouth.SetRefreshFunction(refresh_spinner);
 
 #------------------------------- Text ----------------------------------------------
@@ -83,41 +88,72 @@ Plymouth.SetMessageFunction(display_message);
 
 #------------------------------- Password prompt -----------------------------------
 #
-# Asked for when the disk is encrypted. The sprites are global: a sprite held only by a function's
-# local variable is deleted when the function returns, so the prompt would never be seen.
+# Asked for when the disk is encrypted: a bilingual message, an entry box, and a dot for each
+# character typed, where the spinner was; the spinner comes back once the passphrase is in.
+# The message replaces the system's own ("Please unlock disk luks-<id>"), which names the disk by
+# an identifier people don't recognize. The sprites are global: a sprite held only by a
+# function's local variable is deleted when the function returns, and would never be seen.
 
-global.bullet_image = Image.Text("•", text_colour.red, text_colour.green, text_colour.blue);
+prompt_unit = Math.Min(Window.GetWidth(), Window.GetHeight());
+prompt_text = "Please unlock disk / Veuillez déverrouiller le disque";
+prompt_font = "Sans " + Math.Int(prompt_unit / 42);
+
+entry_image = Image("entry.png");
+entry_width = Math.Int(prompt_unit * 0.44);
+entry_height = Math.Int(entry_width * entry_image.GetHeight() / entry_image.GetWidth());
+entry_image = entry_image.Scale(entry_width, entry_height);
+entry_x = Window.GetX() + Window.GetWidth() / 2 - entry_width / 2;
+entry_y = Window.GetY() + Window.GetHeight() * 0.66;
+
+bullet_size = Math.Int(entry_height * 0.28);
+bullet_image = Image("bullet.png").Scale(bullet_size, bullet_size);
+bullet_step = bullet_size * 1.8;
+bullet_x = entry_x + entry_height * 0.4;
+bullet_y = entry_y + entry_height / 2 - bullet_size / 2;
+# Past this many characters, the dots stop at the end of the box.
+bullet_max = Math.Int((entry_width - entry_height * 0.8) / bullet_step);
+
 global.shown_bullets = 0;
 
 fun prompt_callback(prompt, bullets) {
-    global.prompt_sprite = Sprite(ImageFromText(prompt));
-    global.prompt_sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - global.prompt_sprite.GetImage().GetWidth() / 2,
-                                     Window.GetY() + Window.GetHeight() * 0.69,
-                                     0);
-    global.prompt_sprite.SetOpacity(1);
+    show_spinner(0);
 
-    for (i = 0; i < bullets; i++) {
-        if (!global.bullet_sprite[i])
-            global.bullet_sprite[i] = Sprite(global.bullet_image);
-        global.bullet_sprite[i].SetPosition(Window.GetX() + Window.GetWidth() / 2 - bullets * global.bullet_image.GetWidth() / 2 + i * global.bullet_image.GetWidth(),
-                                            Window.GetY() + Window.GetHeight() * 0.73,
-                                            0);
+    if (!global.prompt_sprite) {
+        global.prompt_sprite = Sprite(Image.Text(prompt_text, text_colour.red, text_colour.green, text_colour.blue, 1, prompt_font));
+        global.prompt_sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - global.prompt_sprite.GetImage().GetWidth() / 2,
+                                         entry_y - global.prompt_sprite.GetImage().GetHeight() * 1.8,
+                                         10);
+        global.entry_sprite = Sprite(entry_image);
+        global.entry_sprite.SetPosition(entry_x, entry_y, 10);
+    }
+    global.prompt_sprite.SetOpacity(1);
+    global.entry_sprite.SetOpacity(1);
+
+    dots = Math.Min(bullets, bullet_max);
+    for (i = 0; i < dots; i++) {
+        if (!global.bullet_sprite[i]) {
+            global.bullet_sprite[i] = Sprite(bullet_image);
+            global.bullet_sprite[i].SetPosition(bullet_x + i * bullet_step, bullet_y, 11);
+        }
         global.bullet_sprite[i].SetOpacity(1);
     }
-    for (i = bullets; i < global.shown_bullets; i++)
+    for (i = dots; i < global.shown_bullets; i++)
         global.bullet_sprite[i].SetOpacity(0);
-    global.shown_bullets = bullets;
+    global.shown_bullets = dots;
 }
 
 Plymouth.SetDisplayPasswordFunction(prompt_callback);
 
-# Back to the normal screen once the passphrase is in: hide the prompt and the dots.
+# Back to the normal screen once the passphrase is in: hide the prompt, and bring the spinner back.
 fun normal_callback() {
-    if (global.prompt_sprite)
+    if (global.prompt_sprite) {
         global.prompt_sprite.SetOpacity(0);
+        global.entry_sprite.SetOpacity(0);
+    }
     for (i = 0; i < global.shown_bullets; i++)
         global.bullet_sprite[i].SetOpacity(0);
     global.shown_bullets = 0;
+    show_spinner(1);
 }
 
 Plymouth.SetDisplayNormalFunction(normal_callback);

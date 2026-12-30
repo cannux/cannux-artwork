@@ -343,6 +343,24 @@ def main():
         )
         os.remove(frame_svg)
 
+    # The passphrase entry box and its dots (see cannux.script), drawn at twice the size they
+    # appear on a 1080p screen, so they stay sharp when scaled.
+    entry_svg = os.path.join(ply_dir, "entry.svg")
+    write(entry_svg, """<svg xmlns="http://www.w3.org/2000/svg" width="960" height="120" viewBox="0 0 960 120">
+  <rect x="2" y="2" width="956" height="116" rx="20" fill="#1c1e20" fill-opacity="0.92"
+        stroke="{offwhite}" stroke-opacity="0.8" stroke-width="4"/>
+</svg>
+""".format(offwhite=OFFWHITE))
+    render(entry_svg, os.path.join(ply_dir, "entry.png"))
+    os.remove(entry_svg)
+    bullet_svg = os.path.join(ply_dir, "bullet.svg")
+    write(bullet_svg, """<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <circle cx="16" cy="16" r="14" fill="{offwhite}"/>
+</svg>
+""".format(offwhite=OFFWHITE))
+    render(bullet_svg, os.path.join(ply_dir, "bullet.png"))
+    os.remove(bullet_svg)
+
 
 if __name__ == "__main__":
     main()
