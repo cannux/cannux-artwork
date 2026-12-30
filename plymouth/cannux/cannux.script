@@ -82,28 +82,42 @@ fun display_message(text) {
 Plymouth.SetMessageFunction(display_message);
 
 #------------------------------- Password prompt -----------------------------------
+#
+# Asked for when the disk is encrypted. The sprites are global: a sprite held only by a function's
+# local variable is deleted when the function returns, so the prompt would never be seen.
 
-prompt_active = 0;
-shown_bullets = 0;
+global.bullet_image = Image.Text("•", text_colour.red, text_colour.green, text_colour.blue);
+global.shown_bullets = 0;
 
 fun prompt_callback(prompt, bullets) {
-    prompt_active = 1;
-    prompt_image = ImageFromText(prompt);
-    prompt_sprite = Sprite(prompt_image);
-    prompt_sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - prompt_image.GetWidth() / 2,
-                              Window.GetY() + Window.GetHeight() * 0.69,
-                              0);
-
-    bullet_image = Image.Text("•", text_colour.red, text_colour.green, text_colour.blue);
-    for (i = 0; i < bullets; i++) {
-        bullet_sprite[i] = Sprite(bullet_image);
-        bullet_sprite[i].SetPosition(Window.GetX() + Window.GetWidth() / 2 - bullets * bullet_image.GetWidth() / 2 + i * bullet_image.GetWidth(),
-                                     Window.GetY() + Window.GetHeight() * 0.73,
+    global.prompt_sprite = Sprite(ImageFromText(prompt));
+    global.prompt_sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - global.prompt_sprite.GetImage().GetWidth() / 2,
+                                     Window.GetY() + Window.GetHeight() * 0.69,
                                      0);
+    global.prompt_sprite.SetOpacity(1);
+
+    for (i = 0; i < bullets; i++) {
+        if (!global.bullet_sprite[i])
+            global.bullet_sprite[i] = Sprite(global.bullet_image);
+        global.bullet_sprite[i].SetPosition(Window.GetX() + Window.GetWidth() / 2 - bullets * global.bullet_image.GetWidth() / 2 + i * global.bullet_image.GetWidth(),
+                                            Window.GetY() + Window.GetHeight() * 0.73,
+                                            0);
+        global.bullet_sprite[i].SetOpacity(1);
     }
-    for (i = bullets; i < shown_bullets; i++)
-        bullet_sprite[i].SetOpacity(0);
-    shown_bullets = bullets;
+    for (i = bullets; i < global.shown_bullets; i++)
+        global.bullet_sprite[i].SetOpacity(0);
+    global.shown_bullets = bullets;
 }
 
 Plymouth.SetDisplayPasswordFunction(prompt_callback);
+
+# Back to the normal screen once the passphrase is in: hide the prompt and the dots.
+fun normal_callback() {
+    if (global.prompt_sprite)
+        global.prompt_sprite.SetOpacity(0);
+    for (i = 0; i < global.shown_bullets; i++)
+        global.bullet_sprite[i].SetOpacity(0);
+    global.shown_bullets = 0;
+}
+
+Plymouth.SetDisplayNormalFunction(normal_callback);

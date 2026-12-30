@@ -39,6 +39,7 @@ This repository is the source of truth for Cannux artwork. Other repositories, s
 | `debian/` | Debian packaging for the `cannux-artwork` package |
 | `plymouth/cannux/` | Plymouth boot theme source (script plugin) |
 | `ascii/` | The maple leaf and the Cannux name as ASCII art for terminals: the `fastfetch` logo and the login banner (see `ascii/README.md`) |
+| `branding/cannux-banner.svg` | The banner, also the source of the login screen's logo: `generate-artwork.py` makes "NUX" white for dark backgrounds and crops before ".CA" |
 | `debian/generate-artwork.py` | Run by the package build: crops and scales the images in `art/` to every installed size, and renders the logos and emblems |
 | `art/` | **The source images** for the wallpaper, lock screen, login, GRUB, Plymouth and boot menus, as PNG files (see below) |
 
@@ -125,6 +126,7 @@ Ce dépôt est la source de référence des illustrations de Cannux. Les autres 
 | `plymouth/cannux/` | Sources du thème de démarrage Plymouth (greffon script) |
 | `art/` | Les images sources des fonds d'écran, de l'écran de verrouillage, de l'ouverture de session, de GRUB, de Plymouth et des menus de démarrage (PNG) |
 | `ascii/` | La feuille d'érable et le nom Cannux en art ASCII pour les terminaux : logo de `fastfetch` et bannière d'ouverture de session |
+| `branding/cannux-banner.svg` | La bannière, aussi la source du logo de l'écran de connexion : `generate-artwork.py` met « NUX » en blanc pour les fonds sombres et coupe avant « .CA » |
 | `debian/generate-artwork.py` | Exécuté lors de la compilation du paquet : recadre et redimensionne les images de `art/` à chaque taille installée, et produit les logos et emblèmes |
 
 Pour modifier les illustrations, modifiez-les d'abord ici, puis mettez à jour les copies là où elles sont utilisées.

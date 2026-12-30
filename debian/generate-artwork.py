@@ -102,12 +102,26 @@ def write(path, data):
         f.write(data)
 
 
-def render(svg_path, png_path, width=None):
+def render(svg_path, png_path, width=None, height=None):
     os.makedirs(os.path.dirname(png_path), exist_ok=True)
     cmd = ["rsvg-convert", svg_path, "-o", png_path]
     if width:
         cmd += ["-w", str(width), "-a"]
+    if height:
+        cmd += ["-h", str(height), "-a"]
     subprocess.run(cmd, check=True)
+
+
+def wordmark_svg(srcdir):
+    """Tuque and "CANNUX", from the banner, for dark backgrounds such as the login screen: the
+    black "NUX" becomes white, and the view is cropped before ".CA"."""
+    svg = open(os.path.join(srcdir, "branding/cannux-banner.svg")).read()
+    svg = svg.replace("fill:rgb(6,0,0)", "fill:white")
+    svg = svg.replace('width="100%" height="100%" viewBox="0 0 14028 4384"',
+                      'viewBox="1120 1100 9080 2340"', 1)
+    if 'viewBox="1120 1100 9080 2340"' not in svg:
+        sys.exit("generate-artwork: branding/cannux-banner.svg changed; update wordmark_svg()")
+    return svg
 
 
 def gnome_background_xml(prefix, subdir, sizes):
@@ -198,6 +212,18 @@ def main():
             os.path.join(logos_dir, "logo-%d.png" % size),
             width=size,
         )
+    # Logos with the name, which the login screen shows (GDM uses logo-text-version-64.png): the
+    # same as Debian's set, at the same heights. Cannux's has no version number.
+    for name in ("logo-text", "logo-text-version"):
+        write(os.path.join(logos_dir, name + ".svg"), wordmark_svg(srcdir))
+        for size in (64, 128, 256):
+            render(os.path.join(logos_dir, name + ".svg"),
+                   os.path.join(logos_dir, "%s-%d.png" % (name, size)), height=size)
+
+    # Tuque as an account picture, in the list GNOME's Settings offers (Users, Picture). The
+    # installer gives it to the accounts it creates.
+    render(os.path.join(srcdir, "tuque/tuque-head.svg"),
+           os.path.join(share, "pixmaps/faces/cannux-tuque.png"), width=256)
 
     # Vendor emblems, same layout as desktop-base's icons.
     for size in (64, 128, 256):
